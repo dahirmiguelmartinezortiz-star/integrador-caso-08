@@ -7,7 +7,7 @@ Cliente (caso 08): una escuela de idiomas que hoy recibe inscripciones a mano. E
 | Bloque | Para esta escuela |
 |---|---|
 | 1. Segmentos de clientes | Adultos que quieren aprender un idioma por trabajo o viajes; estudiantes que necesitan acreditar un idioma; padres que inscriben a sus hijos o adolescentes; empresas que capacitan a su personal. |
-| 2. Propuesta de valor | Clases por nivel en horarios cómodos; inscripción en línea con respuesta en minutos; lugar asegurado o lista de espera clara; apertura de grupos nuevos cuando hay demanda, para que nadie se quede sin clase. |
+| 2. Propuesta de valor | Clases por nivel con varios horarios para elegir; inscripción en línea con respuesta por correo en menos de 2 minutos; lugar asegurado o lista de espera con su lugar informado; apertura de un grupo nuevo cuando hay 8 alumnos en espera, para que nadie se quede sin clase. |
 | 3. Canales | Formulario de inscripción (liga en redes sociales y mensajería), correo electrónico, atención en la recepción de la escuela. |
 | 4. Relación con clientes | Correos automáticos (bienvenida, lista de espera, rechazo con motivo), atención personal para dudas, seguimiento por nivel. |
 | 5. Fuentes de ingresos | Colegiaturas por grupo, cuota de inscripción, exámenes de certificación y material didáctico. |
@@ -25,8 +25,8 @@ Hoy una persona hace esto con cada inscripción:
 1. Revisa en una lista si el grupo del idioma y nivel pedido todavía tiene lugar.
 2. Si hay lugar, lo anota, escribe un correo de bienvenida con el horario y lo envía.
 3. Si no hay lugar, lo anota en una lista de espera y avisa al alumno.
-4. Cuenta cuántos esperan cada nivel; con 8, abre un grupo nuevo, los pasa a él y los avisa.
-5. Revisa que el alumno no esté ya en otro grupo del mismo nivel.
+4. Cuenta cuántos esperan cada idioma y nivel; cuando son 8, abre un grupo nuevo, los pasa a él y los avisa.
+5. Revisa que el alumno no esté ya en otro grupo del mismo idioma y nivel.
 
 Con la automatización, todos esos pasos los hace el sistema cuando llega el formulario y la persona solo lee un reporte.
 
@@ -34,6 +34,7 @@ Con la automatización, todos esos pasos los hace el sistema cuando llega el for
 
 Fórmula pedida: tiempo que tarda hoy una operación × operaciones por semana.
 
+> **Importante:** estos números son una estimación del equipo (supuestos). En la Misión 7 se miden con cronómetro 5 inscripciones a mano y se corrige esta tabla con los datos reales.
 
 | Concepto | Hoy (a mano) | Con el sistema |
 |---|---|---|
@@ -42,4 +43,4 @@ Fórmula pedida: tiempo que tarda hoy una operación × operaciones por semana.
 | Tiempo semanal | 10 min × 60 = 600 min = **10 horas** | ≈ 15 min leyendo el reporte = **0.25 horas** |
 | Ahorro semanal | | **≈ 9.75 horas por semana (≈ 97 %)** |
 
-Otros beneficios que no se miden en tiempo: ya no se pasan del cupo ni dejan a un alumno en dos grupos del mismo nivel, los alumnos reciben respuesta en minutos y los grupos nuevos se abren en cuanto hay demanda.
+Otros beneficios que no se miden en tiempo: ya no se pasan del cupo ni dejan a un alumno en dos grupos del mismo idioma y nivel, los alumnos reciben respuesta por correo en menos de 2 minutos y los grupos nuevos se abren cuando hay 8 alumnos en espera.
