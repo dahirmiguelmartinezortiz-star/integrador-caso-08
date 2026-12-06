@@ -36,42 +36,39 @@ El cliente pidió «que las inscripciones se acomoden solas». Eso es muy genera
 
 ## Requisitos funcionales
 
+Se escribieron con la fórmula «El proceso debe [verbo] [qué] [condición medible]» y se priorizaron con MoSCoW (Debe = *Must*, Debería = *Should*, Podría = *Could*).
+
 | ID | Origen | Requisito | Se cumple si... | Prioridad |
 |---|---|---|---|---|
-| RF-01 | P-01 | El proceso debe iniciar solo cuando se envía el formulario, sin que una persona lo active. | Se envía el formulario y, sin abrir ni ejecutar nada, la fila aparece en *Inscripciones*. | Debe |
-| RF-02 | P-01 | El proceso debe registrar cada respuesta del formulario en la hoja *Inscripciones* con un estado: Inscrito, En espera o Rechazado. | Con 20 envíos de prueba, las 20 filas quedan en *Inscripciones*, cada una con uno de esos tres estados. | Debe |
-| RF-03 | P-02, R-01 | El proceso debe marcar como Rechazado, con su motivo, el envío que traiga el nombre vacío, un correo con formato inválido, o un idioma o nivel que no exista. | Con un nombre vacío, un correo mal escrito y un nivel C2, los tres quedan *Rechazado* con motivo, y los demás envíos se procesan normal. | Debe |
-| RF-04 | P-04, R-03 | El proceso debe inscribir al alumno en un grupo de su idioma y nivel que tenga lugar libre. | Con grupos de cupo 3, el cuarto alumno no entra al mismo grupo; ningún grupo tiene más inscritos que su cupo. | Debe |
-| RF-05 | P-04 | El proceso debe elegir, entre los grupos con lugar, el que tenga el horario que pidió el alumno. | Si el alumno pide «Lun y Mié 18:00-20:00» y ese grupo tiene lugar, queda en ese grupo y no en otro con horario distinto. | Debe |
-| RF-06 | P-03, R-02 | **Restricción del caso:** el proceso debe rechazar la inscripción de un correo que ya está Inscrito o En espera en el mismo idioma y nivel. | El mismo correo envía dos veces Inglés A1 (aunque con otro horario o con mayúsculas): la segunda queda *Rechazado* y el alumno aparece una sola vez en Inglés A1. Inglés A2 con ese correo sí se acepta. | Debe |
-| RF-07 | P-05, R-03 | El proceso debe dejar En espera al alumno cuando todos los grupos de su idioma y nivel están llenos. | Con los grupos de Inglés A1 llenos, el siguiente alumno de Inglés A1 queda *En espera*. | Debe |
-| RF-08 | P-06, R-04 | El proceso debe abrir un grupo nuevo del mismo idioma y nivel cuando los alumnos en espera lleguen al número configurado (8 por defecto). | Con 8 en espera de Inglés A1 aparece en *Grupos* una fila nueva con Origen *Automático*; con 7 no aparece. | Debe |
-| RF-09 | P-06, R-04 | El proceso debe inscribir en el grupo nuevo a los alumnos en espera de ese idioma y nivel, hasta el cupo del grupo. | Los 8 alumnos pasan a *Inscrito* en el grupo nuevo y la lista de espera de ese nivel queda en 0. | Debe |
-| RF-10 | P-07, R-05 | El proceso debe enviar al alumno Inscrito un correo con su grupo y su horario. | Cada alumno *Inscrito* recibe un correo cuyo grupo y horario son iguales a los de la hoja *Grupos*. | Debe |
-| RF-11 | P-07, R-05 | El proceso debe enviar al alumno En espera un correo con su lugar en la lista. | Con dos alumnos en espera del mismo nivel, el primero recibe «lugar 1» y el segundo «lugar 2». | Debe |
-| RF-12 | P-07, R-05 | El proceso debe enviar al alumno Rechazado, si su correo tiene formato válido, un correo con el motivo del rechazo. | Con 20 envíos de los cuales 3 se rechazan y 1 de ellos trae el correo mal escrito, se envían 2 correos de rechazo y la fila del tercero dice «Sin correo válido». | Debe |
-| RF-13 | P-08, R-06 | El proceso debe enviar al responsable un reporte con totales de inscritos, en espera y rechazados, grupos nuevos y estado de los grupos. | Después de un lote, el responsable recibe un correo cuyos totales son iguales a los de la hoja *Inscripciones*; sin movimientos nuevos no llega otro. | Debería |
+| **RF-01** | P-01 | El proceso debe registrar en *Inscripciones*, sin intervención manual, cada envío del formulario con un estado: *Inscrito*, *En espera* o *Rechazado*. | Se envía el formulario y, sin abrir ni ejecutar nada, la fila aparece en *Inscripciones*; con 20 envíos de prueba, las 20 filas quedan con uno de los tres estados. | Debe |
+| **RF-02** | P-02, R-01 | El proceso debe rechazar, con su motivo, los envíos con nombre vacío, correo inválido o idioma o nivel inexistente. | Con un nombre vacío, un correo inválido y un nivel C2, los 3 quedan *Rechazado* con su motivo y los demás envíos siguen su curso. | Debe |
+| **RF-03** | P-03, R-02 | **Restricción del caso:** el proceso debe rechazar la inscripción si el correo ya figura como *Inscrito* o *En espera* en el mismo idioma y nivel, y aceptar otro nivel u otro idioma. | Si el mismo correo envía dos veces Inglés A1 (aunque cambie el horario o las mayúsculas), la segunda queda *Rechazado* y aparece una sola vez en Inglés A1; un envío de Inglés A2 con ese correo sí se acepta. | Debe |
+| **RF-04** | P-04, R-03 | El proceso debe asignar al alumno un grupo del idioma y nivel pedidos que tenga cupo disponible, prefiriendo el horario que pidió. | Con grupos de cupo 3, el 4.º alumno no entra al mismo grupo y ningún grupo supera su cupo; si el alumno pide «Lun y Mié 18:00-20:00» y ese grupo tiene lugar, queda en ese horario. | Debe |
+| **RF-05** | P-05, R-03 | El proceso debe dejar *En espera* al alumno cuando todos los grupos de su idioma y nivel están llenos. | Con los grupos de Inglés A1 llenos, el siguiente alumno válido de Inglés A1 queda *En espera*. | Debe |
+| **RF-06** | P-06, R-04 | El proceso debe abrir un grupo nuevo del mismo idioma y nivel con los alumnos en espera, cuando estos lleguen al número configurado (8 por defecto), hasta el cupo del grupo. | Con 7 en espera de Inglés A1 no se abre grupo; con 8 aparece en *Grupos* una fila nueva con Origen *Automático*, esos 8 quedan *Inscrito* en ella y la lista de espera de ese idioma y nivel queda en 0. | Debe |
+| **RF-07** | P-07, R-05 | El proceso debe avisar por correo a cada alumno su resultado final: grupo y horario si quedó *Inscrito*, lugar en la lista si quedó *En espera*, o el motivo si quedó *Rechazado* y su correo es válido. | Con un lote que incluya *Inscrito*, *En espera* (lugares 1 y 2) y *Rechazado* (con correo válido y con correo inválido), cada correo válido recibe el contenido de su estado y el inválido queda marcado «Sin correo válido» sin detener el proceso. | Debe |
+| **RF-08** | P-08, R-06 | El proceso debe enviar al responsable un reporte con totales y estado de los grupos solo cuando haya movimientos nuevos sin reportar. | Después de procesar un lote, el responsable recibe un reporte cuyos totales coinciden con *Inscripciones*; si no hay movimientos nuevos, no llega otro correo. | Debería |
 
 ## Requisitos no funcionales
 
 | ID | Tipo | Requisito | Se cumple si... | Prioridad |
 |---|---|---|---|---|
-| RNF-01 | Tiempo de respuesta | El proceso debe enviar el correo al alumno en menos de 2 minutos desde que se envía el formulario. | Con 5 envíos cronometrados, cada correo llega en menos de 2 minutos. | Debe |
-| RNF-02 | Fiabilidad | El proceso debe procesar el 100 % de los envíos válidos de un lote aunque otros envíos del mismo lote sean inválidos o un correo no se pueda entregar. | Con un lote de 20 envíos donde 3 son inválidos, los 17 válidos quedan *Inscrito* o *En espera*, los 3 quedan *Rechazado* y el registro de *Ejecuciones* muestra 0 errores. | Debe |
-| RNF-03 | Mantenibilidad | El proceso debe leer de la hoja *Config*, y no del código, el cupo del grupo nuevo, el número de alumnos en espera que abre un grupo, el horario por defecto y el correo del responsable. | Cambiar «espera_para_abrir» de 8 a 6 en *Config* hace que el grupo nuevo se abra con 6 en espera, sin editar el código. | Debe |
+| **RNF-01** | Tiempo de respuesta | El proceso debe enviar el correo al alumno en menos de 2 minutos desde que se envía el formulario. | En 5 envíos cronometrados, cada correo llega en menos de 2 minutos. | Debe |
+| **RNF-02** | Fiabilidad | El proceso debe procesar el 100 % de los envíos válidos de un lote aunque haya registros inválidos o falle el envío de algún correo. | En un lote de 20 envíos con 3 inválidos, los 17 válidos quedan *Inscrito* o *En espera*, los 3 quedan *Rechazado* y el registro de *Ejecuciones* muestra 0 errores. | Debe |
+| **RNF-03** | Mantenibilidad | El proceso debe leer de la hoja *Config*, y no del código, el cupo del grupo nuevo, el número de alumnos en espera que abre un grupo, el horario por defecto y el correo del responsable. | Cambiar el umbral de espera de 8 a 6 en *Config* abre el grupo nuevo al llegar a 6 sin modificar el código. | Debe |
 
 ## Trazabilidad (P → R → requisito)
 
 | Proceso | Regla | Requisitos |
 |---|---|---|
-| P-01 | | RF-01, RF-02 |
-| P-02 | R-01 | RF-03 |
-| P-03 | R-02 | RF-06 |
-| P-04 | R-03 | RF-04, RF-05 |
-| P-05 | R-03 | RF-07 |
-| P-06 | R-04 | RF-08, RF-09 |
-| P-07 | R-05 | RF-10, RF-11, RF-12, RNF-01 |
-| P-08 | R-06 | RF-13 |
+| P-01 | | RF-01 |
+| P-02 | R-01 | RF-02 |
+| P-03 | R-02 | RF-03 |
+| P-04 | R-03 | RF-04 |
+| P-05 | R-03 | RF-05 |
+| P-06 | R-04 | RF-06 |
+| P-07 | R-05 | RF-07, RNF-01 |
+| P-08 | R-06 | RF-08 |
 | Todos | | RNF-02, RNF-03 |
 
 Los criterios de cada requisito se vuelven pruebas en `7-calidad.md` y los procesos se dibujan en `4-planos.md`.
