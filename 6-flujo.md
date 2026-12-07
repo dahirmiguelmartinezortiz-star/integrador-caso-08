@@ -1,11 +1,11 @@
-# Misión 6 · El flujo
+# Misión 6 · Prueba de funcionamiento
 
 Este documento describe cómo funciona la automatización del Caso 08 (*Escuela de idiomas*) ejecutándose 100 % en la nube sobre Google Workspace (Google Forms, Google Sheets, Google Apps Script y Gmail), sin requerir una computadora encendida ni páginas web externas.
 
 ## 1. Recursos en la nube del proyecto
 
 * **Formulario de inscripción (disparador principal):** [Abrir Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSesxFCQM9mb2ZzcxLG42ZfqW6jcK12Uaozo1e0LTyQTcIatEw/viewform)
-* **Hoja de cálculo de control (*Config*, *Grupos*, *Inscripciones* y *Respuestas*):** [Abrir Google Sheets](https://docs.google.com/spreadsheets/d/1LNwNiPaJQ25XgX4Wr3G78rw8ehPl_tLulCzndbqWWnE/edit?gid=1708124148#gid=1708124148)
+* **Hoja de cálculo de control (*Config*, *Grupos*, *Inscripciones* y *Form_Responses*):** [Abrir Google Sheets](https://docs.google.com/spreadsheets/d/1LNwNiPaJQ25XgX4Wr3G78rw8ehPl_tLulCzndbqWWnE/edit?gid=1708124148#gid=1708124148)
 * **Código exportado y configuración en este repositorio:**
   * `flujo/Codigo.gs` (lógica completa en JavaScript V8)
   * `flujo/appsscript.json` (zona horaria `America/Mexico_City`, `runtimeVersion: "V8"`)
@@ -14,10 +14,12 @@ Este documento describe cómo funciona la automatización del Caso 08 (*Escuela 
 
 En `activarDisparadores()` dentro de `flujo/Codigo.gs` se configuran dos disparadores nativos en la nube:
 
-1. **Disparador principal por evento (`onFormSubmit`):** Ejecuta `procesarPendientes()` cada vez que un alumno envía el Formulario de Google, procesando el registro y enviando el correo de respuesta al alumno en menos de 2 minutos.
+1. **Disparador principal por evento (`onFormSubmit`):** Ejecuta `procesarPendientes()` cada vez que un alumno envía el Formulario de Google, procesando el registro y enviando el correo de respuesta al alumno (el tiempo medido está en `7-calidad.md`).
 2. **Temporizador de respaldo (`timeBased().everyMinutes(5)`):** Ejecuta `cadaCincoMinutos()`, que llama a `procesarPendientes()` (para rescatar cualquier fila pendiente si hubo una falla transitoria) y a `enviarReporte()` (para enviar al responsable el resumen consolidado de movimientos nuevos sin saturar su bandeja).
 
 Para evitar condiciones de carrera cuando llegan dos o más inscripciones simultáneas, `conCandado_()` utiliza `LockService.getScriptLock()` con espera de hasta 30 segundos (`tryLock(30000)`), asegurando que solo una ejecución modifique cupos y listas de espera a la vez.
+
+**El respaldo y las cuotas.** El temporizador de 5 minutos solo recoge filas que no pasaron por el formulario o que fallaron, y envía el reporte; si no hay nada pendiente, termina en pocos segundos (la duración de cada ejecución se ve en el menú *Ejecuciones* de Apps Script). Son 288 ejecuciones al día como máximo, muy por debajo del límite diario de tiempo de activadores de Google. El límite que sí hay que cuidar es el de correos: 100 destinatarios al día en una cuenta Gmail normal; si se agota, el código anota «No enviado» en la columna *Correo enviado* y sigue con el siguiente alumno.
 
 ## 3. Diagrama del flujo (Mermaid)
 
@@ -68,3 +70,84 @@ flowchart TD
 
 * **Exportación del flujo:** El código fuente y el manifiesto del proyecto de Apps Script están respaldados en la carpeta `/flujo` (`flujo/Codigo.gs` y `flujo/appsscript.json`) y se sincronizan mediante *commits* en este repositorio cada vez que se modifica la lógica.
 * **Evidencia en video:** La ejecución autónoma del flujo en la nube (envío de formulario, procesamiento automático sin intervención manual, actualización de hojas y recepción de correo) se enlaza en el `README.md` principal del repositorio.
+
+## 6. Datos de prueba (inventados)
+
+### Hoja *Config*
+
+| Parámetro | Valor |
+|---|---|
+| escuela | Verbo Idiomas |
+| correo_responsable | proyectos.equix@gmail.com |
+| cupo_grupo_nuevo | 10 |
+| espera_para_abrir | 8 |
+| horario_grupo_nuevo | Sábados 09:00-11:00 |
+
+### Hoja *Grupos* (cupos chicos para ver el efecto con pocos envíos)
+
+| ID | Idioma | Nivel | Horario | Cupo | Inscritos |
+|---|---|---|---|---|---|
+| G-ING-A1-1 | Inglés | A1 | Lun y Mié 16:00-18:00 | 3 | 0 |
+| G-ING-A1-2 | Inglés | A1 | Mar y Jue 18:00-20:00 | 3 | 0 |
+| G-ING-A2-1 | Inglés | A2 | Lun y Mié 18:00-20:00 | 3 | 0 |
+| G-FRA-A1-1 | Francés | A1 | Vie 16:00-19:00 | 3 | 0 |
+| G-ALE-A1-1 | Alemán | A1 | Sáb 09:00-12:00 | 3 | 0 |
+
+### Los 20 envíos (todos los correos con «+aNN» llegan a la bandeja de proyectos.equix@gmail.com)
+
+| # | Nombre | Correo | Idioma | Nivel | Horario preferido |
+|---|---|---|---|---|---|
+| 1 | Alumno 01 | proyectos.equix+a01@gmail.com | Inglés | A1 | Lun y Mié 16:00-18:00 |
+| 2 | Alumno 02 | proyectos.equix+a02@gmail.com | Inglés | A1 | Lun y Mié 16:00-18:00 |
+| 3 | Alumno 03 | proyectos.equix+a03@gmail.com | Inglés | A1 | Lun y Mié 16:00-18:00 |
+| 4 | Alumno 04 | proyectos.equix+a04@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 5 | Alumno 05 | proyectos.equix+a05@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 6 | Alumno 06 | proyectos.equix+a06@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 7 | Alumno 07 | proyectos.equix+a07@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 8 | Alumno 08 | proyectos.equix+a08@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 9 | Alumno 09 | proyectos.equix+a09@gmail.com | Inglés | A1 | Lun y Mié 16:00-18:00 |
+| 10 | Alumno 10 | proyectos.equix+a10@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 11 | Alumno 11 | proyectos.equix+a11@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 12 | Alumno 12 | proyectos.equix+a12@gmail.com | Inglés | A1 | Lun y Mié 16:00-18:00 |
+| 13 | Alumno 13 | proyectos.equix+a13@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 14 | Alumno 14 | proyectos.equix+a14@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 15 | Alumno 15 | correo-mal-escrito | Inglés | A1 | Lun y Mié 16:00-18:00 |
+| 16 | Alumno 16 | proyectos.equix+a16@gmail.com | Inglés | C2 | Lun y Mié 16:00-18:00 |
+| 17 | Alumno 01 (repetido) | proyectos.equix+a01@gmail.com | Inglés | A1 | Mar y Jue 18:00-20:00 |
+| 18 | Alumno 18 | proyectos.equix+a18@gmail.com | Francés | A1 | Vie 16:00-19:00 |
+| 19 | Alumno 01 otro nivel | proyectos.equix+a01@gmail.com | Inglés | A2 | Lun y Mié 18:00-20:00 |
+| 20 | alumno 20 | PROYECTOS.EQUIX+A20@gmail.com | aleman | ` a1` | sab 09:00-12:00 |
+
+### Resultado esperado
+
+| Envíos | Resultado esperado |
+|---|---|
+| 1 a 3 | Inscritos en G-ING-A1-1 (su horario); queda llena (3/3). |
+| 4 a 6 | Inscritos en G-ING-A1-2 (su horario); queda llena (3/3). |
+| 7 a 14 | Los 8 quedan en lista de espera de Inglés A1 y, al llegar el 14, se abre **G-ING-A1-3** (Origen *Automático*, horario «Mar y Jue 18:00-20:00», el más pedido) con los 8 inscritos (8/10). |
+| 15 | Rechazado: correo no válido (no se le puede mandar correo). |
+| 16 | Rechazado: el nivel C2 no existe para Inglés. |
+| 17 | Rechazado: ya está inscrito en Inglés A1 (restricción del caso). |
+| 18 | Inscrito en G-FRA-A1-1. |
+| 19 | Inscrito en G-ING-A2-1 (otro nivel sí se permite). |
+| 20 | Inscrito en G-ALE-A1-1 (se normaliza «aleman», ` a1` y el horario). |
+
+Totales: 17 inscritos, 0 en espera, 3 rechazados, 1 grupo nuevo, 19 correos a alumnos (el del envío 15 no se manda por no tener correo válido) y 1 reporte al responsable.
+
+Resultado obtenido: el 6 de diciembre de 2026 se pegaron estos 20 envíos en la hoja de respuestas y el proceso dejó 17 *Inscrito*, 0 *En espera* y 3 *Rechazado*, abrió el grupo `G-ING-A1-3` con 8/10 inscritos y mandó 19 correos a alumnos y 1 reporte, igual que la tabla de arriba. La comparación de cada prueba está en `7-calidad.md`.
+
+## 7. Cómo se hizo la prueba
+
+La preparación se hace una sola vez: crear la hoja de cálculo, pegar `flujo/Codigo.gs` y `flujo/appsscript.json` en Apps Script, ejecutar `configurar`, llenar *Config* y *Grupos* con los datos de arriba, ejecutar `crearFormulario` y ejecutar `activarDisparadores`. Después se envían los 20 datos de prueba (por el formulario o pegándolos en la hoja *Respuestas*, columnas B a F) y no se vuelve a tocar nada: el proceso se dispara solo y llega hasta el reporte.
+
+## 8. Registro de cambios del flujo
+
+Cada vez que se cambia el código en Apps Script se vuelve a copiar a `flujo/Codigo.gs` con un commit, para que el repositorio tenga siempre lo que está corriendo.
+
+| Fecha | Cambio | Commit |
+|---|---|---|
+| 6 dic 2026 | Primera versión del flujo | 270af14 |
+
+## 9. Video
+
+Video: https://drive.google.com/file/d/1Cc3YMZYTDExBNT1DkDjRXEsAw2MZGlRZ/view?usp=sharing 
