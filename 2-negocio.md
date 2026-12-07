@@ -30,17 +30,19 @@ Hoy una persona hace esto con cada inscripción:
 
 Con la automatización, todos esos pasos los hace el sistema cuando llega el formulario y la persona solo lee un reporte.
 
-## Ahorro estimado
+## Ahorro
 
 Fórmula pedida: tiempo que tarda hoy una operación × operaciones por semana.
 
-> **Importante:** estos números son una estimación del equipo (supuestos). En la Misión 7 se miden con cronómetro 5 inscripciones a mano y se corrige esta tabla con los datos reales.
+> **Qué se midió y qué se supone:** el tiempo por inscripción se midió con cronómetro en la Misión 7 (5 inscripciones a mano y las mismas 5 con el sistema). Las 60 inscripciones por semana y los 15 minutos de leer el reporte son supuestos del equipo para una temporada de inicio de ciclo.
 
 | Concepto | Hoy (a mano) | Con el sistema |
 |---|---|---|
-| Tiempo por inscripción | ≈ 10 min (revisar cupo 2 + registrar 2 + escribir y enviar correo 3 + actualizar lista de espera y contar para grupo nuevo 3) | ≈ 0 min de la persona (lo hace el sistema) |
-| Inscripciones por semana (temporada de inicio de ciclo) | 60 | 60 |
-| Tiempo semanal | 10 min × 60 = 600 min = **10 horas** | ≈ 15 min leyendo el reporte = **0.25 horas** |
-| Ahorro semanal | | **≈ 9.75 horas por semana (≈ 97 %)** |
+| Tiempo por inscripción | 4.86 minutos (promedio de 4, 4.5, 4.8, 5 y 6 minutos medidos) | ≈ 0 min de la persona; el sistema tarda 5.8 segundos en promedio |
+| Inscripciones por semana (temporada de inicio de ciclo, supuesto) | 60 | 60 |
+| Tiempo semanal | 4.86 min × 60 = 291.6 min = **4.86 horas** | ≈ 15 min leyendo el reporte (supuesto) = **0.25 horas** |
+| Ahorro semanal | | **≈ 4.61 horas por semana (≈ 95 %)** |
+
+Además, abrir un grupo nuevo y avisar a 8 alumnos a mano tardó 58 minutos; con el sistema tarda 8 segundos.
 
 Otros beneficios que no se miden en tiempo: ya no se pasan del cupo ni dejan a un alumno en dos grupos del mismo idioma y nivel, los alumnos reciben respuesta por correo en menos de 2 minutos y los grupos nuevos se abren cuando hay 8 alumnos en espera.
