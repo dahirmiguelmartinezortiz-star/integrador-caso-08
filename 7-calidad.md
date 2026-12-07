@@ -1,6 +1,6 @@
 # Misión 7 · Calidad
 
-> **Estado:** todos los datos de esta página son de lo que se midió u observó el 6 y 7 de diciembre de 2026 en la hoja de cálculo y la bandeja del proyecto. La revisión de código del punto 3 se llena al revisarla.
+> **Estado:** todos los datos de esta página son de lo que se midió u observó el 6 y 7 de diciembre de 2026 en la hoja de cálculo y la bandeja del proyecto. 
 
 ## 1. Indicadores antes y después
 
@@ -33,3 +33,17 @@ Datos de entrada: los de `6-flujo.md`. «Esperado» sale de los criterios «se c
 | P9 | RNF-01 | 5 envíos cronometrados | Cada correo llega en menos de 120 segundos | 9, 6, 3, 6 y 5 segundos: todos menores a 120 | Sí |
 | P10 | RNF-02 | Lote de 20 con 3 errores | 17 procesados, 3 *Rechazado* y 0 errores en *Ejecuciones* | 17 *Inscrito* y 3 *Rechazado*. En el menú *Ejecuciones* todas las ejecuciones de ese lote dicen «Completada». Más tarde, con la celda `espera_para_abrir` mal escrita («8 a 6»), 3 ejecuciones fallaron con un mensaje claro; desde que se corrigió, todas completan | Sí |
 | P11 | RNF-03 | Cambiar `espera_para_abrir` de 8 a 6 en *Config* y enviar 6 alumnos de un nivel lleno | El grupo nuevo se abre con 6 en espera, sin editar el código | Con el valor 6, los Alumnos 17 a 22 quedaron *Inscrito* en G-ING-A1-4, Origen *Automático*, 6/10. No se tocó el código | Sí |
+
+## 3. Revisión de código
+
+La lista de archivos del repositorio en GitHub, la búsqueda de las palabras `equix`, `@gmail` y `contraseña` dentro del código, y un conteo de cuántas veces se usa cada función y cada constante del archivo.
+
+| Revisión | Sí / No | Dónde (archivo y línea) | Commit de la corrección |
+|---|---|---|---|
+| Hay lógica repetida en dos o más lugares | No | La validación de datos está solo en `limpiar_`, el cálculo de «en espera» solo en `enEspera_`, los mensajes solo en `mensaje_` y la lectura y escritura de hojas solo en `leerTabla_` y `escribirTabla_`. El formato de correo se define una vez (`REGEX_CORREO`); `limpiar_` lo usa para validar y `enviarCorreos_` para saber si se puede enviar | No hizo falta corregir |
+| Hay archivos o código que no se usan | No | Las 23 funciones de `flujo/Codigo.gs` se usan: `configurar`, `crearFormulario` y `activarDisparadores` se ejecutan una vez al preparar; `procesarPendientes` y `cadaCincoMinutos` las ejecutan los activadores; las demás las llama otra función. Todas las constantes se usan | No hizo falta corregir |
+| Las versiones del archivo coinciden con la ficha del stack | Sí | `flujo/appsscript.json` dice `"runtimeVersion":"V8"` y la ficha de `5-herramientas.md` dice V8; la pantalla *Configuración del proyecto* de Apps Script muestra «Chrome V8» habilitado | No hizo falta corregir |
+| Hay páginas web, HTML o archivos de interfaz que el proyecto no pide | No | El repositorio solo tiene archivos `.md`, `.gs` y `.json`; el formulario es de Google Forms | No hizo falta corregir |
+| Hay contraseñas o datos fijos escritos dentro del código | No | La búsqueda de `equix`, `@gmail` y `contraseña` en `flujo/Codigo.gs` no encontró correos ni claves; solo aparece la palabra en un comentario que dice que no hay claves. El correo del responsable, el cupo y el horario viven en la hoja *Config* | No hizo falta corregir |
+
+Resultado: no se encontraron hallazgos, así que no hubo correcciones ni commits de corrección.
