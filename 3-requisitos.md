@@ -71,7 +71,6 @@ Se escribieron con la fórmula «El proceso debe [verbo] [qué] [condición medi
 | P-08 | R-06 | RF-08 |
 | Todos | | RNF-02, RNF-03 |
 
-Los criterios de cada requisito se vuelven pruebas en `7-calidad.md` y los procesos se dibujan en `4-planos.md`.
 
 ## Lo que NO se hace por ahora (Won't)
 
