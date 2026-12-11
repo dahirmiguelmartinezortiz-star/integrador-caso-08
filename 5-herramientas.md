@@ -30,7 +30,7 @@ Cuentas: A = 15 + 15 + 15 + 10 + 5 + 4 + 15 = 79. B = 9 + 15 + 15 + 4 + 3 + 3 + 
 - **Disparador.** Apps Script tiene el disparador «al enviarse el formulario» y el temporizador. Power Automate tiene «cuando se envía una respuesta» de Microsoft Forms. n8n no se conecta directo a Google Forms: se apoyaría en la hoja o en su propio formulario (4).
 - **La sabemos usar.** Ya usamos Apps Script y Google Sheets en proyectos anteriores del curso (5). Power Automate y n8n habría que aprenderlos en pocos días (2).
 - **Gratis.** Apps Script y Gmail no cobran con cuenta personal, con límites diarios (100 destinatarios de correo al día). Power Automate solo con conectores estándar y cuenta institucional de Microsoft 365, que no tenemos confirmada (3). n8n Cloud es una prueba de 14 días con 1,000 ejecuciones y después es de paga (2).
-- **Exportar.** n8n exporta el flujo en JSON (5). Apps Script se copia como archivo `.gs` y `appsscript.json` (4). Power Automate exporta un paquete `.zip` (3).
+- **Exportar.** n8n exporta el flujo en JSON (5). Apps Script se sincroniza mediante `clasp pull` como archivos `.gs` y `appsscript.json` (con `.clasp.json` y `.clasprc.json` excluidos en `.gitignore`) (4). Power Automate exporta un paquete `.zip` (3).
 - **Propio: cupo con envíos simultáneos.** Apps Script tiene `LockService`, que obliga a procesar uno a la vez (5). En las otras dos habría que configurar la concurrencia a mano (3).
 
 ## 2. Ficha del stack
@@ -41,12 +41,14 @@ La versión se consulta en la herramienta, no se copia de internet. Los servicio
 |---|---|---|---|---|
 | JavaScript (motor V8 de Apps Script) | Lenguaje de programación | V8 (`runtimeVersion` en `flujo/appsscript.json`) | Escribe toda la lógica: validar, revisar cupo, lista de espera, grupo nuevo, correos | Python con GitHub Actions: necesitaría otro disparador para el formulario y otra hoja de datos; JavaScript ya viene dentro de Apps Script |
 | Google Apps Script | Servicio o API | Ver Configuración del proyecto: «Chrome V8»; consultado el 6 dic 2026 | Es el lugar en la nube donde corre el código, con sus disparadores y su candado | Power Automate: la lógica del caso necesita muchas condiciones y ciclos, y no la sabemos usar |
+| `clasp` (CLI de Apps Script) | Herramienta CLI | Versión reportada por `clasp -v` (consultar al ejecutar en terminal) | Sincroniza el código y manifiesto del proyecto mediante `clasp pull` y `clasp push` | Copiar y pegar archivos a mano sin CLI: no deja trazabilidad de sincronización con el proyecto en la nube |
 | Google Forms | Herramienta sin código | Sin número de versión; consultado el 6 dic 2026 | Es el formulario de inscripción y el disparador del proceso | Microsoft Forms: nos obligaría a usar Power Automate |
 | Google Sheets | Herramienta sin código | Sin número de versión; consultado el 6 dic 2026 | Guarda los grupos, las inscripciones y los parámetros; el responsable la consulta sin instalar nada | CSV o SQLite: se borran en la nube y no los puede ver el responsable |
 | Gmail (servicio MailApp) | Servicio o API | Sin número de versión; consultado el 6 dic 2026 | Envía los correos de bienvenida, espera, rechazo y el reporte | Outlook: pide cuenta de Microsoft 365 |
 | `appsscript.json` | Formato de datos | JSON; `runtimeVersion` V8 | Fija la zona horaria y la versión del motor del proyecto | Dejar la configuración por defecto: no quedaría fijada en el repositorio |
 | GitHub | Servicio o API | Consultado el 6 dic 2026 | Guarda el código exportado, el tablero y los commits | GitLab: el docente pidió GitHub |
-| Markdown con diagramas Mermaid | Formato de datos | Los que muestra GitHub al abrir los archivos `.md` | Documenta cada misión y dibuja los diagramas dentro del repositorio | Imágenes dibujadas a mano: no se pueden revisar ni cambiar en el repositorio |
+| Markdown | Formato de texto | Estándar Markdown renderizado en GitHub | Documenta cada misión, reglas, decisiones y resultados del proyecto | Documentos externos sin control de versiones: no quedan integrados al repositorio |
+| Mermaid | Lenguaje de diagramas | Soporte nativo de Mermaid en GitHub Markdown | Dibuja diagramas de casos de uso, clases y flujo dentro de los `.md` | Imágenes dibujadas a mano: no se pueden revisar ni editar como texto en el repositorio |
 
 ## 3. Tres decisiones de diseño
 
@@ -62,6 +64,6 @@ La versión se consulta en la herramienta, no se copia de internet. Los servicio
 - **Versiones fijas:** la versión del motor está fijada en `flujo/appsscript.json` y coincide con la ficha.
 - **Sin lógica repetida:** una sola función para validar, una para asignar, una para armar mensajes y una para enviar.
 - **Sin páginas web:** el disparador es un Formulario de Google; el resultado llega por correo y hoja de cálculo.
-- **Flujo en la nube y su código en GitHub:** el código corre en Apps Script y su copia está en `flujo/`; cada cambio se vuelve a copiar con un commit.
-- **Sin claves en el repositorio:** el proyecto no usa contraseñas ni claves de API; el correo del responsable vive en la hoja *Config*, no en el código.
+- **Flujo en la nube y su código en GitHub:** el código corre en Apps Script y su copia se sincroniza en `flujo/` mediante `clasp pull` con su commit correspondiente.
+- **Sin claves en el repositorio:** el proyecto no usa contraseñas ni claves de API; el correo del responsable vive en la hoja *Config*, y `.gitignore` excluye `.clasp.json` y `.clasprc.json`.
 - **Nada que no se sepa explicar:** cada archivo del repositorio está en esta ficha o en las misiones.
