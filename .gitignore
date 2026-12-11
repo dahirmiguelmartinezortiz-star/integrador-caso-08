@@ -1,0 +1,8 @@
+# Archivos locales y credenciales de clasp
+.clasp.json
+.clasprc.json
+
+# Dependencias y archivos temporales
+node_modules/
+*.log
+.DS_Store
