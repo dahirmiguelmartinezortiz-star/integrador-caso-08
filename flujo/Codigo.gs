@@ -257,7 +257,8 @@ function textoReporte_(nuevos, grupos, insc) {
   const lineas = ['Reporte de inscripciones (' + fmt_(new Date()) + ')', '',
     'Movimientos: ' + nuevos.length + ' · Inscritos: ' + cuenta(INSCRITO) + ' · En espera: ' + cuenta(ESPERA) +
     ' · Rechazados: ' + cuenta(RECHAZADO), ''];
-  const creados = grupos.filter(g => g.Origen === 'Automático' && nuevos.some(x => x.Grupo === g.ID));
+  const creados = grupos.filter(g => g.Origen === 'Automático' &&
+    nuevos.some(x => x.Grupo === g.ID && x.Nota === 'Pasó de la lista de espera: se abrió un grupo nuevo'));
   lineas.push('Grupos nuevos abiertos: ' + (creados.length ? '' : 'ninguno'));
   creados.forEach(g => lineas.push('  - ' + g.ID + ' · ' + g.Idioma + ' ' + g.Nivel + ' · ' + g.Horario));
   lineas.push('', 'Rechazados: ' + (cuenta(RECHAZADO) ? '' : 'ninguno'));
@@ -272,7 +273,7 @@ function textoReporte_(nuevos, grupos, insc) {
 /* ============ Utilidades ============ */
 
 // clave_: texto sin acentos, minúsculas y sin espacios, para comparar "Inglés" con "ingles ".
-const clave_ = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, '');
+const clave_ = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '');
 
 const fmt_ = d => d instanceof Date ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : String(d);
 
