@@ -25,7 +25,7 @@ Cuentas: A = 15 + 15 + 15 + 10 + 5 + 4 + 15 = 79. B = 9 + 15 + 15 + 4 + 3 + 3 + 
 
 ### Por qué esas calificaciones
 
-- **Restricción del caso.** En Apps Script la lógica (revisar cupo, buscar si el alumno ya está en ese idioma y nivel, abrir el grupo cuando hay 8 en espera, número que se cambia en la hoja *Config*) se programa completa en JavaScript. En Power Automate se arma con condiciones y ciclos que suman muchos pasos para este caso (3). En n8n se resuelve con un nodo de código, pero igual necesita una hoja externa para guardar los datos (4).
+- **Restricción del caso.** En Apps Script la lógica (revisar cupo, buscar si el alumno ya está en ese idioma y nivel, abrir el grupo cuando hay 8 en espera por defecto, número configurable en la hoja *Config*) se programa completa en JavaScript. En Power Automate se arma con condiciones y ciclos que suman muchos pasos para este caso (3). En n8n se resuelve con un nodo de código, pero igual necesita una hoja externa para guardar los datos (4).
 - **Nube.** Las tres corren en servidores de Google, Microsoft o n8n; ninguna necesita nuestra computadora.
 - **Disparador.** Apps Script tiene el disparador «al enviarse el formulario» y el temporizador. Power Automate tiene «cuando se envía una respuesta» de Microsoft Forms. n8n no se conecta directo a Google Forms: se apoyaría en la hoja o en su propio formulario (4).
 - **La sabemos usar.** Ya usamos Apps Script y Google Sheets en proyectos anteriores del curso (5). Power Automate y n8n habría que aprenderlos en pocos días (2).
@@ -39,12 +39,12 @@ La versión se consulta en la herramienta, no se copia de internet. Los servicio
 
 | Pieza | Tipo | Versión exacta | Qué hace en mi proyecto | Qué otra opción descarté y por qué |
 |---|---|---|---|---|
-| JavaScript (motor V8 de Apps Script) | Lenguaje de programación | V8 (`runtimeVersion` en `flujo/appsscript.json`) | Escribe toda la lógica: validar, revisar cupo, lista de espera, grupo nuevo, correos | Python con GitHub Actions: necesitaría otro disparador para el formulario y otra hoja de datos; JavaScript ya viene dentro de Apps Script |
-| Google Apps Script | Servicio o API | Ver Configuración del proyecto: «Chrome V8»; consultado el 6 dic 2026 | Es el lugar en la nube donde corre el código, con sus disparadores y su candado | Power Automate: la lógica del caso necesita muchas condiciones y ciclos, y no la sabemos usar |
-| `clasp` (CLI de Apps Script) | Herramienta CLI | Versión reportada por `clasp -v` (consultar al ejecutar en terminal) | Sincroniza el código y manifiesto del proyecto mediante `clasp pull` y `clasp push` | Copiar y pegar archivos a mano sin CLI: no deja trazabilidad de sincronización con el proyecto en la nube |
+| JavaScript (motor V8 de Apps Script) | Lenguaje de programación | V8 (`runtimeVersion` en `flujo/appsscript.json`) | Escribe toda la lógica: validar, revisar cupo, lista de espera, grupo nuevo, correos y reporte | Python con GitHub Actions: necesitaría otro disparador para el formulario y otra hoja de datos; JavaScript ya viene dentro de Apps Script |
+| Google Apps Script | Servicio o API | Ver Configuración del proyecto: «Chrome V8»; consultado el 6 dic 2026 | Es el lugar en la nube donde corre el código, con sus disparadores y su candado (`LockService`) | Power Automate: la lógica del caso necesita muchas condiciones y ciclos, y no la sabemos usar |
+| `clasp` (CLI de Apps Script) | Herramienta CLI | `3.4.1` (verificado con `clasp -v`) | Sincroniza el código y manifiesto del proyecto en `flujo/` mediante `clasp pull` y `clasp push` | Copiar y pegar archivos a mano sin CLI: no deja trazabilidad de sincronización con el proyecto en la nube |
 | Google Forms | Herramienta sin código | Sin número de versión; consultado el 6 dic 2026 | Es el formulario de inscripción y el disparador del proceso | Microsoft Forms: nos obligaría a usar Power Automate |
 | Google Sheets | Herramienta sin código | Sin número de versión; consultado el 6 dic 2026 | Guarda los grupos, las inscripciones y los parámetros; el responsable la consulta sin instalar nada | CSV o SQLite: se borran en la nube y no los puede ver el responsable |
-| Gmail (servicio MailApp) | Servicio o API | Sin número de versión; consultado el 6 dic 2026 | Envía los correos de bienvenida, espera, rechazo y el reporte | Outlook: pide cuenta de Microsoft 365 |
+| Gmail (servicio MailApp) | Servicio o API | Sin número de versión; consultado el 6 dic 2026 | Envía los correos de bienvenida, espera, rechazo y el reporte al responsable | Outlook: pide cuenta de Microsoft 365 |
 | `appsscript.json` | Formato de datos | JSON; `runtimeVersion` V8 | Fija la zona horaria y la versión del motor del proyecto | Dejar la configuración por defecto: no quedaría fijada en el repositorio |
 | GitHub | Servicio o API | Consultado el 6 dic 2026 | Guarda el código exportado, el tablero y los commits | GitLab: el docente pidió GitHub |
 | Markdown | Formato de texto | Estándar Markdown renderizado en GitHub | Documenta cada misión, reglas, decisiones y resultados del proyecto | Documentos externos sin control de versiones: no quedan integrados al repositorio |

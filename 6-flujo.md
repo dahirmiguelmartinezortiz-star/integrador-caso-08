@@ -68,8 +68,8 @@ flowchart TD
 
 ## 5. Control de versiones y evidencia en la nube
 
-* **Exportación del flujo:** El código fuente y el manifiesto del proyecto de Apps Script están respaldados en la carpeta `/flujo` (`flujo/Codigo.gs` y `flujo/appsscript.json`) y se sincronizan mediante *commits* en este repositorio cada vez que se modifica la lógica.
-* **Evidencia en video:** La ejecución autónoma del flujo en la nube (envío de formulario, procesamiento automático sin intervención manual, actualización de hojas y recepción de correo) se enlaza en el `README.md` principal del repositorio.
+* **Exportación del flujo:** El código fuente y el manifiesto del proyecto de Apps Script están respaldados en la carpeta `/flujo` (`flujo/Codigo.gs` y `flujo/appsscript.json`) y se sincronizan con `clasp` (`clasp pull` / `clasp push`), excluyendo `.clasp.json` y `.clasprc.json` en `.gitignore` para evitar publicar credenciales locales.
+* **Evidencia en video:** La ejecución autónoma del flujo en la nube (partiendo de 7 alumnos `En espera` en *Francés A1* con `espera_para_abrir = 8`, el envío del 8.º alumno que abre `G-FRA-A1-2` automáticamente, el rechazo por duplicidad al reenviar el mismo correo/idioma/nivel, los correos/reporte en Gmail y el cierre en *Grupos* e *Inscripciones*) está enlazada en la sección 9 y en el `README.md`.
 
 ## 6. Datos de prueba (inventados)
 
@@ -134,20 +134,21 @@ flowchart TD
 
 Totales: 17 inscritos, 0 en espera, 3 rechazados, 1 grupo nuevo, 19 correos a alumnos (el del envío 15 no se manda por no tener correo válido) y 1 reporte al responsable.
 
-Resultado obtenido: el 6 de diciembre de 2026 se pegaron estos 20 envíos en la hoja de respuestas y el proceso dejó 17 *Inscrito*, 0 *En espera* y 3 *Rechazado*, abrió el grupo `G-ING-A1-3` con 8/10 inscritos y mandó 19 correos a alumnos y 1 reporte, igual que la tabla de arriba. La comparación de cada prueba está en `7-calidad.md`.
+Resultado obtenido: el 6 de diciembre de 2026 se pegaron estos 20 envíos en la hoja de respuestas y el proceso dejó 17 *Inscrito*, 0 *En espera* y 3 *Rechazado*, abrió el grupo `G-ING-A1-3` con 8/10 inscritos y mandó 19 correos a alumnos y 1 reporte, igual que la tabla de arriba. En la validación final con umbral `espera_para_abrir = 8`, se demostró en video el paso de 7 a 8 alumnos en espera en *Francés A1* abriendo `G-FRA-A1-2` (8/10) y el rechazo del envío duplicado. La comparación de cada prueba está en `7-calidad.md`.
 
 ## 7. Cómo se hizo la prueba
 
-La preparación se hace una sola vez: crear la hoja de cálculo, pegar `flujo/Codigo.gs` y `flujo/appsscript.json` en Apps Script, ejecutar `configurar`, llenar *Config* y *Grupos* con los datos de arriba, ejecutar `crearFormulario` y ejecutar `activarDisparadores`. Después se envían los 20 datos de prueba (por el formulario o pegándolos en la hoja *Respuestas*, columnas B a F) y no se vuelve a tocar nada: el proceso se dispara solo y llega hasta el reporte.
+La preparación se hace una sola vez: crear la hoja de cálculo, sincronizar `flujo/Codigo.gs` y `flujo/appsscript.json` mediante `clasp`, ejecutar `configurar`, llenar *Config* y *Grupos* con los datos de arriba, ejecutar `crearFormulario` y ejecutar `activarDisparadores`. Después se envían los datos de prueba por el formulario o se pegan en la hoja de respuestas y no se vuelve a tocar nada: el proceso se dispara solo y llega hasta el reporte.
 
 ## 8. Registro de cambios del flujo
 
-Cada vez que se cambia el código en Apps Script se vuelve a copiar a `flujo/Codigo.gs` con un commit, para que el repositorio tenga siempre lo que está corriendo.
+Cada vez que se modifica el código en Apps Script se sincroniza localmente con `clasp pull` hacia `flujo/Codigo.gs` y se registra mediante *commits* en el repositorio.
 
 | Fecha | Cambio | Commit |
 |---|---|---|
-| 6 dic 2026 | Primera versión del flujo | 270af14 |
+| 6 dic 2026 | Primera versión del flujo | `270af14` |
+| 11 dic 2026 | Corrección del reporte de grupos nuevos y sincronización con `clasp` | `4dba30d` |
 
 ## 9. Video
 
-Video: https://drive.google.com/file/d/1Cc3YMZYTDExBNT1DkDjRXEsAw2MZGlRZ/view?usp=sharing 
+Video: https://drive.google.com/file/d/1zG3IdYD2vYGtiU-B_BIiSFqSu3AOVrxz/view?usp=sharing
